@@ -1434,6 +1434,44 @@
    "race": "Brazilian Grand Prix",
    "season": 2026
   },
+  "results:2026:losail": {
+   "from_pole": false,
+   "laps": 57,
+   "podium": [
+    {
+     "code": "ANT",
+     "colour": "#00D7B6",
+     "driver_id": "antonelli",
+     "headshot": "https://ketteringham.github.io/f1-calendar/img/drivers/k-antonelli.webp",
+     "name": "Andrea Kimi Antonelli",
+     "pos": 1,
+     "short": "Antonelli",
+     "team": "Mercedes"
+    },
+    {
+     "code": "RUS",
+     "colour": "#00D7B6",
+     "driver_id": "russell",
+     "headshot": "https://ketteringham.github.io/f1-calendar/img/drivers/g-russell.webp",
+     "name": "George Russell",
+     "pos": 2,
+     "short": "Russell",
+     "team": "Mercedes"
+    },
+    {
+     "code": "PIA",
+     "colour": "#F47600",
+     "driver_id": "piastri",
+     "headshot": "https://ketteringham.github.io/f1-calendar/img/drivers/o-piastri.webp",
+     "name": "Oscar Piastri",
+     "pos": 3,
+     "short": "Piastri",
+     "team": "McLaren"
+    }
+   ],
+   "race": "Qatar Grand Prix",
+   "season": 2026
+  },
   "results:2026:madring": {
    "from_pole": false,
    "laps": 57,
