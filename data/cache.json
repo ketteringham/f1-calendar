@@ -2004,6 +2004,44 @@
    "race": "Canadian Grand Prix",
    "season": 2026
   },
+  "results:2026:yas_marina": {
+   "from_pole": false,
+   "laps": 58,
+   "podium": [
+    {
+     "code": "VER",
+     "colour": "#4781D7",
+     "driver_id": "max_verstappen",
+     "headshot": "https://ketteringham.github.io/f1-calendar/img/drivers/m-verstappen.webp",
+     "name": "Max Verstappen",
+     "pos": 1,
+     "short": "Verstappen",
+     "team": "Red Bull"
+    },
+    {
+     "code": "PIA",
+     "colour": "#F47600",
+     "driver_id": "piastri",
+     "headshot": "https://ketteringham.github.io/f1-calendar/img/drivers/o-piastri.webp",
+     "name": "Oscar Piastri",
+     "pos": 2,
+     "short": "Piastri",
+     "team": "McLaren"
+    },
+    {
+     "code": "ANT",
+     "colour": "#00D7B6",
+     "driver_id": "antonelli",
+     "headshot": "https://ketteringham.github.io/f1-calendar/img/drivers/k-antonelli.webp",
+     "name": "Andrea Kimi Antonelli",
+     "pos": 3,
+     "short": "Antonelli",
+     "team": "Mercedes"
+    }
+   ],
+   "race": "Abu Dhabi Grand Prix",
+   "season": 2026
+  },
   "results:2026:zandvoort": {
    "from_pole": true,
    "laps": 72,
