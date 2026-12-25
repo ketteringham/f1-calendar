@@ -1,13 +1,6 @@
 {
  "2027-testing-day-0224@f1-calendar.ketteringham.github.io": [
   {
-   "at": "2026-12-04T13:32:36.903052+00:00",
-   "kind": "time",
-   "now": "2027-02-24T07:00:00+00:00",
-   "text": "Start time changed on Fri 4 Dec: now 7am, was 4am UK",
-   "was": "2027-02-24T04:00:00+00:00"
-  },
-  {
    "at": "2026-12-04T21:59:36.817658+00:00",
    "kind": "time",
    "now": "2027-02-24T04:00:00+00:00",
@@ -16,13 +9,6 @@
   }
  ],
  "2027-testing-day-0225@f1-calendar.ketteringham.github.io": [
-  {
-   "at": "2026-12-04T13:32:36.903052+00:00",
-   "kind": "time",
-   "now": "2027-02-25T07:00:00+00:00",
-   "text": "Start time changed on Fri 4 Dec: now 7am, was 4am UK",
-   "was": "2027-02-25T04:00:00+00:00"
-  },
   {
    "at": "2026-12-04T21:59:36.817658+00:00",
    "kind": "time",
@@ -33,13 +19,6 @@
  ],
  "2027-testing-day-0226@f1-calendar.ketteringham.github.io": [
   {
-   "at": "2026-12-04T13:32:36.903052+00:00",
-   "kind": "time",
-   "now": "2027-02-26T07:00:00+00:00",
-   "text": "Start time changed on Fri 4 Dec: now 7am, was 4am UK",
-   "was": "2027-02-26T04:00:00+00:00"
-  },
-  {
    "at": "2026-12-04T21:59:36.817658+00:00",
    "kind": "time",
    "now": "2027-02-26T04:00:00+00:00",
@@ -48,13 +27,6 @@
   }
  ],
  "2027-testing-day-0227@f1-calendar.ketteringham.github.io": [
-  {
-   "at": "2026-12-04T13:32:36.903052+00:00",
-   "kind": "time",
-   "now": "2027-02-27T07:00:00+00:00",
-   "text": "Start time changed on Fri 4 Dec: now 7am, was 4am UK",
-   "was": "2027-02-27T04:00:00+00:00"
-  },
   {
    "at": "2026-12-04T21:59:36.817658+00:00",
    "kind": "time",
