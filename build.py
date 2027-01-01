@@ -349,12 +349,20 @@ def save_headshot(key: str, src: str, team: str = "") -> bool:
         m = {"src": m}
     # look again whenever the driver changes team or a new season starts, so the photo is in this year's kit
     want = {"src": src, "team": team, "season": TODAY.year, "framing": 2}  # framing 2: head-and-shoulders crop
+    urls = bigger_versions(src, team)
+    recheck = False
     if m and all(m.get(k) == v for k, v in want.items()):
         if dest.exists() and not is_placeholder_file(dest):
-            return True
+            # F1 starts a season with last year's photos at the new addresses, then swaps in the new kit: until the
+            # end of April, look again weekly. Only this season's address counts, so a good photo never gets older.
+            checked = m.get("checked")
+            if TODAY.month > 4 or (checked and (NOW - dt.datetime.fromisoformat(checked)).days < 7):
+                return True
+            recheck = True
+            urls = [u for u in urls if f"/{TODAY.year}/" in u]
         if m.get("missing") and (NOW - dt.datetime.fromisoformat(m["missing"])).days < 7:
             return False
-    for url in bigger_versions(src, team):
+    for url in urls:
         data = fetch_bytes(url)
         if not data or len(data) < 1000:
             continue
@@ -373,8 +381,12 @@ def save_headshot(key: str, src: str, team: str = "") -> bool:
         except Exception as err:  # noqa: BLE001
             print(f"  note: couldn't process headshot for {key}: {err}", file=sys.stderr)
             continue
-        meta[key] = dict(want, **{"from": url})
+        meta[key] = dict(want, checked=NOW.isoformat(), **{"from": url})
         print(f"  headshot {key}: {'this season' if f'/{TODAY.year}/' in url else 'last season' if f'/{TODAY.year - 1}/' in url else 'older library'}")
+        return True
+    if recheck:  # nothing newer: keep the photo we have
+        m["checked"] = NOW.isoformat()
+        meta[key] = m
         return True
     if dest.exists() and is_placeholder_file(dest):
         dest.unlink()  # a placeholder stored by an earlier build
