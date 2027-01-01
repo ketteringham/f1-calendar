@@ -92,7 +92,7 @@ def soft(fn, *args, default=None):
     try:
         return fn(*args)
     except Exception as err:  # noqa: BLE001
-        print(f"  note: {fn.__name__}{args} failed: {err}", file=sys.stderr)
+        print(f"  note: {fn.__name__}{str(args)[:120]} failed: {err}", file=sys.stderr)
         return default
 
 
@@ -504,8 +504,8 @@ def first_gp(circuit: str):
     return out
 
 
-def standings():
-    j = get(f"{JOLPICA}/current/driverStandings.json")
+def standings(season: int):
+    j = get(f"{JOLPICA}/{season}/driverStandings.json")
     lists = (j or {}).get("MRData", {}).get("StandingsTable", {}).get("StandingsLists", [])
     if not lists:
         return None
@@ -517,7 +517,7 @@ def standings():
         pts = float(r["points"])
         p = person(r["Driver"], (r.get("Constructors") or [None])[-1])
         drivers.append(dict(p, pos=int(r["position"]), points=pts, gap=lead - pts, wins=int(r["wins"])))
-    cj = get(f"{JOLPICA}/current/constructorStandings.json")
+    cj = get(f"{JOLPICA}/{season}/constructorStandings.json")
     clists = (cj or {}).get("MRData", {}).get("StandingsTable", {}).get("StandingsLists", [])
     teams = []
     if clists:
@@ -642,6 +642,73 @@ def season_schedule(year: int):
     return j["MRData"]["RaceTable"]["Races"]
 
 
+# OpenF1's circuit numbers -> Jolpica's circuit names
+OPENF1_CIRCUIT = {
+    2: "silverstone", 4: "hungaroring", 6: "imola", 7: "spa", 9: "americas", 10: "albert_park", 14: "interlagos",
+    15: "catalunya", 19: "red_bull_ring", 22: "monaco", 23: "villeneuve", 39: "monza", 46: "suzuka", 49: "shanghai",
+    55: "zandvoort", 59: "istanbul", 61: "marina_bay", 63: "bahrain", 65: "rodriguez", 70: "yas_marina", 144: "baku",
+    147: "portimao", 149: "jeddah", 150: "losail", 151: "miami", 152: "vegas", 153: "madring",
+}
+
+
+def gmt_offset(text: str | None) -> dt.timedelta | None:
+    """OpenF1's '-04:00:00' as a timedelta."""
+    m = re.fullmatch(r"([+-]?)(\d+):(\d+)(?::\d+)?", text or "")
+    if not m:
+        return None
+    d = dt.timedelta(hours=int(m[2]), minutes=int(m[3]))
+    return -d if m[1] == "-" else d
+
+
+def openf1_start(s: dict, tz: str, race_day: dt.datetime) -> dt.datetime:
+    """A session's start in UTC. OpenF1 uses one UTC offset (race day's) for the whole weekend, so when the clocks
+    change during it (Melbourne, April 2027) the earlier sessions come out an hour wrong: put that right."""
+    start = dt.datetime.fromisoformat(s["date_start"]).astimezone(dt.timezone.utc)
+    used, zone = gmt_offset(s.get("gmt_offset")), ZoneInfo(tz)
+    if used is None or used == start.astimezone(zone).utcoffset() or used != race_day.astimezone(zone).utcoffset():
+        return start
+    return (start + used).replace(tzinfo=zone).astimezone(dt.timezone.utc)
+
+
+def openf1_schedule(year: int, last_season: list[dict]) -> list[dict] | None:
+    """Stand-in schedule, in Jolpica's shape, for the weeks before Jolpica lists a new season. Circuit details come
+    from Jolpica, and race names from last season where the circuit was used, so nothing is renamed at the switch."""
+    meetings = [m for m in get(f"{OPENF1}/meetings", {"year": year}) or []
+                if not m.get("is_cancelled") and "test" not in (m.get("meeting_name") or "").lower()]
+    by_meeting: dict[int, dict] = {}
+    for x in get(f"{OPENF1}/sessions", {"year": year}) or []:
+        if x.get("date_start") and not x.get("is_cancelled"):
+            by_meeting.setdefault(x["meeting_key"], {})[x["session_name"]] = x
+    j = get(f"{JOLPICA}/circuits.json", {"limit": 100})
+    circuits = {c["circuitId"]: c for c in j["MRData"]["CircuitTable"]["Circuits"]}
+    circuits.update({r["Circuit"]["circuitId"]: r["Circuit"] for r in last_season})
+    names = {r["Circuit"]["circuitId"]: r["raceName"] for r in last_season}
+    races = []
+    for m in sorted(meetings, key=lambda x: x["date_start"]):
+        sessions = by_meeting.get(m["meeting_key"], {})
+        if "Race" not in sessions:
+            continue
+        cid = OPENF1_CIRCUIT.get(m["circuit_key"])
+        if cid not in circuits:
+            raise RuntimeError(f"no circuit details for {m['meeting_name']} (OpenF1 circuit {m['circuit_key']})")
+        loc = circuits[cid]["Location"]
+        tz = tz_for(float(loc["lat"]), float(loc["long"]), cid, iso2(loc["country"]))
+        race_day = dt.datetime.fromisoformat(sessions["Race"]["date_start"])
+
+        def when(name):
+            d = openf1_start(sessions[name], tz, race_day)
+            return {"date": f"{d:%Y-%m-%d}", "time": f"{d:%H:%M:%S}Z"}
+
+        race = {"season": str(year), "round": str(len(races) + 1), "url": None, "Circuit": circuits[cid],
+                "raceName": names.get(cid) or m["meeting_name"], **when("Race")}
+        for key, name in (("FirstPractice", "Practice 1"), ("SprintQualifying", "Sprint Qualifying"),
+                          ("SprintShootout", "Sprint Shootout"), ("Sprint", "Sprint"), ("Qualifying", "Qualifying")):
+            if name in sessions:
+                race[key] = when(name)
+        races.append(race)
+    return races if len(races) >= 10 else None
+
+
 def race_events(races: list[dict]) -> list[dict]:
     events = []
     total = len(races)
@@ -689,17 +756,21 @@ def testing_events(season: int, known_circuits: dict) -> list[dict]:
     days = []
     meetings = soft(get, f"{OPENF1}/meetings", {"year": season}, default=None) or []
     for m in meetings:
-        if "test" not in (m.get("meeting_name") or "").lower():
+        if "test" not in (m.get("meeting_name") or "").lower() or m.get("is_cancelled"):
             continue
         sessions = soft(get, f"{OPENF1}/sessions", {"meeting_key": m["meeting_key"]}, default=None) or []
         cc = OPENF1_COUNTRY.get(m.get("country_code", ""), "") or iso2(m.get("country_name", ""))
         here = known_circuits.get(cc) or TEST_VENUES.get(cc)
         for s in sessions:
-            if not s.get("date_start"):
+            if not s.get("date_start") or s.get("is_cancelled"):
                 continue
+            start = dt.datetime.fromisoformat(s["date_start"])
+            # until F1 confirms the hours ("TBC" on its site), OpenF1 has placeholders with the wrong UTC offset
+            used, tz = gmt_offset(s.get("gmt_offset")), (here or {}).get("tz")
+            timed = not (used is not None and tz and used != start.astimezone(ZoneInfo(tz)).utcoffset())
             days.append({
                 "name": m.get("meeting_name") or "Pre-Season Testing",
-                "start": dt.datetime.fromisoformat(s["date_start"]),
+                "start": start, "timed": timed,
                 "end": dt.datetime.fromisoformat(s["date_end"]) if s.get("date_end") else None,
                 "circuit": here or {"name": m.get("circuit_short_name"), "locality": m.get("location"),
                                     "country": m.get("country_name"), "country_code": cc, "lat": None,
@@ -733,9 +804,10 @@ def testing_events(season: int, known_circuits: dict) -> list[dict]:
     for i, d in enumerate(days, 1):
         start = d["start"].astimezone(dt.timezone.utc)
         end = (d["end"] or d["start"] + dt.timedelta(hours=9)).astimezone(dt.timezone.utc)
+        timed = d.get("timed", True)
         out.append({
             "type": "testing", "season": season, "title": f"{d['name']} · Day {i}", "race_name": d["name"],
-            "start": start, "end": end, "timed": True, "hours": (end - start).total_seconds() / 3600,
+            "start": start if timed else start.date(), "end": end, "timed": timed, "hours": (end - start).total_seconds() / 3600,
             "testing_day": i, "testing_days": len(days), "circuit": d["circuit"], "provisional": d["provisional"],
             "uid": f"{season}-testing-day-{start:%m%d}@{UID_DOMAIN}", "weekend": [], "wiki": None,
         })
@@ -1116,11 +1188,28 @@ def main() -> int:
         if races:
             seasons[year] = races
             print(f"  {year}: {len(races)} rounds")
-    if TODAY.year not in seasons:
-        print("The current season's schedule didn't come back. Keeping the previous calendar.", file=sys.stderr)
-        return 1
-
     old = load("state.json", {})
+    first = TODAY.year  # the earliest season on the calendar
+    # Last season stays on through January and February, until the new one is close.
+    last = season_schedule(first - 1) if first not in seasons or TODAY.month <= 2 else None
+    if first not in seasons:
+        # Jolpica can be weeks late listing a new season. OpenF1 has F1's own times by then, so use those meanwhile.
+        races = soft(openf1_schedule, first, last or [])
+        if races:
+            seasons[first] = races
+            print(f"  {first}: {len(races)} rounds, from OpenF1 until Jolpica has them")
+    if first not in seasons:
+        # Neither has it. That's only normal early in the year, before the season has ever been on the calendar.
+        had = any(k.startswith(f"{first}-") and k.endswith(f"-race@{UID_DOMAIN}") for k in old)
+        if had or not last or TODAY.month > 2:
+            print("The current season's schedule didn't come back. Keeping the previous calendar.", file=sys.stderr)
+            return 1
+        print(f"  {first} isn't published yet; staying on {first - 1}")
+    if last and TODAY.month <= 2:
+        first -= 1
+        seasons[first] = last
+        print(f"  {first}: {len(last)} rounds, kept until March")
+
     for year, races in seasons.items():  # guard against a half-empty response wiping the calendar
         before = sum(1 for k in old if k.startswith(f"{year}-") and "-testing-" not in k and k.endswith(f"-race@{UID_DOMAIN}"))
         if before >= 8 and len(races) < before * 0.6:
@@ -1130,7 +1219,7 @@ def main() -> int:
     soft(refresh_headshots)
 
     events = []
-    for year in (TODAY.year, TODAY.year + 1):
+    for year in range(first, TODAY.year + 2):
         # next year's testing goes in even before next year's race schedule is published
         evs = race_events(seasons[year]) if year in seasons else []
         circuits = {}
@@ -1157,7 +1246,7 @@ def main() -> int:
             print(f"  grid: {e['title']} ({'official' if g['official'] else 'from qualifying'}, {len(g['rows'])} drivers, "
                   f"P1 {g['rows'][0]['name']} {g['rows'][0]['delta']})")
 
-    stand = soft(standings)
+    stand = soft(standings, first)
     watch = title_watch(events, stand)
     log = track_changes(events)
     for e in events:

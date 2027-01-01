@@ -23,6 +23,11 @@ what the official schedule does. If a start time or venue changes, the event upd
 If the schedule can't be fetched, or suddenly looks badly wrong, the build stops and the last
 good calendar stays live.
 
+Last season stays on the calendar through January and February. If the main source hasn't listed
+the new season yet, its races come from OpenF1 until it does, then it takes over by itself.
+OpenF1 is an hour out for sessions before a mid-weekend clock change (Australia 2027), which the
+build corrects. Testing days show as all-day until their hours are confirmed.
+
 ## The one file you might edit
 
 `testing.json` holds pre-season testing days. F1 announces them months before the timing data
@@ -32,5 +37,5 @@ data services have the real days, those are used instead.
 ## Data
 
 * [Jolpica F1 API](https://github.com/jolpica/jolpica-f1): schedule, results, standings
-* [OpenF1](https://openf1.org): driver headshots, team colours, testing sessions
+* [OpenF1](https://openf1.org): driver headshots, team colours, testing sessions, stand-in schedule
 * [flagcdn](https://flagcdn.com): flag images (linked, not copied)
