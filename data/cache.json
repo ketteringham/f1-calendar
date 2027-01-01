@@ -210,6 +210,7 @@
  ],
  "images": {
   "a.albon": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/williams/alealb01/2027williamsalealb01right.webp",
    "season": 2027,
@@ -217,6 +218,7 @@
    "team": "Williams"
   },
   "a.lindblad": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/racingbulls/arvlin01/2027racingbullsarvlin01right.webp",
    "season": 2027,
@@ -224,6 +226,7 @@
    "team": "Racing Bulls"
   },
   "c.leclerc": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/ferrari/chalec01/2027ferrarichalec01right.webp",
    "season": 2027,
@@ -231,6 +234,7 @@
    "team": "Ferrari"
   },
   "c.sainz": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/williams/carsai01/2027williamscarsai01right.webp",
    "season": 2027,
@@ -238,6 +242,7 @@
    "team": "Williams"
   },
   "e.ocon": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2026/haasf1team/estoco01/2026haasf1teamestoco01right.webp",
    "season": 2027,
@@ -245,6 +250,7 @@
    "team": "Haas F1 Team"
   },
   "f.alonso": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/astonmartin/feralo01/2027astonmartinferalo01right.webp",
    "season": 2027,
@@ -252,6 +258,7 @@
    "team": "Aston Martin"
   },
   "f.colapinto": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/alpine/fracol01/2027alpinefracol01right.webp",
    "season": 2027,
@@ -259,6 +266,7 @@
    "team": "Alpine"
   },
   "g.bortoleto": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/audi/gabbor01/2027audigabbor01right.webp",
    "season": 2027,
@@ -266,6 +274,7 @@
    "team": "Audi"
   },
   "g.russell": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/mercedes/georus01/2027mercedesgeorus01right.webp",
    "season": 2027,
@@ -273,6 +282,7 @@
    "team": "Mercedes"
   },
   "i.hadjar": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/redbullracing/isahad01/2027redbullracingisahad01right.webp",
    "season": 2027,
@@ -280,6 +290,7 @@
    "team": "Red Bull Racing"
   },
   "k.antonelli": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/mercedes/andant01/2027mercedesandant01right.webp",
    "season": 2027,
@@ -287,6 +298,7 @@
    "team": "Mercedes"
   },
   "l.hamilton": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/ferrari/lewham01/2027ferrarilewham01right.webp",
    "season": 2027,
@@ -294,6 +306,7 @@
    "team": "Ferrari"
   },
   "l.lawson": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/racingbulls/lialaw01/2027racingbullslialaw01right.webp",
    "season": 2027,
@@ -301,6 +314,7 @@
    "team": "Racing Bulls"
   },
   "l.norris": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/mclaren/lannor01/2027mclarenlannor01right.webp",
    "season": 2027,
@@ -308,6 +322,7 @@
    "team": "McLaren"
   },
   "l.stroll": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/astonmartin/lanstr01/2027astonmartinlanstr01right.webp",
    "season": 2027,
@@ -315,6 +330,7 @@
    "team": "Aston Martin"
   },
   "m.verstappen": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/redbullracing/maxver01/2027redbullracingmaxver01right.webp",
    "season": 2027,
@@ -322,6 +338,7 @@
    "team": "Red Bull Racing"
   },
   "n.hulkenberg": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/audi/nichul01/2027audinichul01right.webp",
    "season": 2027,
@@ -329,6 +346,7 @@
    "team": "Audi"
   },
   "o.bearman": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/haasf1team/olibea01/2027haasf1teamolibea01right.webp",
    "season": 2027,
@@ -336,6 +354,7 @@
    "team": "Haas F1 Team"
   },
   "o.piastri": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/mclaren/oscpia01/2027mclarenoscpia01right.webp",
    "season": 2027,
@@ -343,6 +362,7 @@
    "team": "McLaren"
   },
   "p.gasly": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/alpine/piegas01/2027alpinepiegas01right.webp",
    "season": 2027,
@@ -350,6 +370,7 @@
    "team": "Alpine"
   },
   "s.perez": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/cadillac/serper01/2027cadillacserper01right.webp",
    "season": 2027,
@@ -357,6 +378,7 @@
    "team": "Cadillac"
   },
   "v.bottas": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/cadillac/valbot01/2027cadillacvalbot01right.webp",
    "season": 2027,
@@ -364,6 +386,7 @@
    "team": "Cadillac"
   },
   "y.tsunoda": {
+   "checked": "2027-01-01T11:57:56.159869+00:00",
    "framing": 2,
    "from": "https://media.formula1.com/image/upload/c_lfill,w_960/q_auto/v1740000000/common/f1/2027/redbullracing/yuktsu01/2027redbullracingyuktsu01right.webp",
    "season": 2027,
